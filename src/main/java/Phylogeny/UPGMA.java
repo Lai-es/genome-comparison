@@ -3,6 +3,8 @@ package Phylogeny;
 import java.util.ArrayList;
 import java.util.List;
 
+import static Phylogeny.DistanceMatrix.reduceMatrix;
+
 /** Implementation of the Unweighted Pair Group method with Arithmetic mean
  * @author Elias Riedling
  */
@@ -85,28 +87,5 @@ public class UPGMA extends Tree {
         }
 
         return clusters.getFirst();
-    }
-
-    private static double[][] reduceMatrix(double[][] originalMatrix, int indexToRemove1, int indexToRemove2, double[] appendage) {
-        int dims = originalMatrix.length;
-
-        // Create new matrix with reduced dimensions
-        double[][] result = new double[dims - 1][dims - 1];
-        int lastResultIndex = result.length-1;
-
-        //copy the elements from the old matrix, skipping rows and columns which should be removed
-        for (int i = 0, row = 0; i < dims; i++) {
-            if (i == indexToRemove1 || i == indexToRemove2) continue;
-            for (int j = 0, col = 0; j < dims; j++) {
-                if (j == indexToRemove1 || j == indexToRemove2) continue;
-                result[row][col] = originalMatrix[i][j];
-                col++;
-            }
-            result[row][lastResultIndex] = appendage[row];
-            row++;
-        }
-        System.arraycopy(appendage, 0, result[lastResultIndex], 0, appendage.length);
-
-        return result;
     }
 }

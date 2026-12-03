@@ -20,7 +20,7 @@ public abstract class Tree {
 
     /** builds the tree using UPGMA or NJ
      *
-     * @return the root of the build tree
+     * @return the root of the built tree
      */
     public abstract Node buildTree(double[][] matrix, ArrayList<String> taxa);
 

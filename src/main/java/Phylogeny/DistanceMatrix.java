@@ -7,6 +7,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.text.DecimalFormat;
 
+/** Provides functionality to calculate a distance matrix between taxa, save the result in PHYLIP format,
+ * and to reduce+append the distance matrix in the final step of each UPGMA/NJ iteration
+ * @author Elias Riedling
+ */
 public class DistanceMatrix {
 
     /** Writes a distance matrix in PHYLIP-format
@@ -45,7 +49,7 @@ public class DistanceMatrix {
             for (int col = 0; col < numberTaxa; col++) {
                 if (row == col || matrix[row][col] > 0) continue; //distances between same taxa are 0 or already filled lower triangle
 
-                double distance = taxa.get(row).length()-taxa.get(col).length(); //TODO remove Placeholder with real mashDistance calculation
+                double distance = taxa.get(row).length()-taxa.get(col).length(); // TODO remove Placeholder with real mashDistance calculation
                 matrix[row][col] = distance;
                 matrix[col][row] = distance;
             }
@@ -54,8 +58,41 @@ public class DistanceMatrix {
         return matrix;
     }
 
+    /** rounds a double to 5 significant digits overall */
     private static String roundTo5SignificantDigits(double number) {
         DecimalFormat df = new DecimalFormat("#.####");
         return df.format(number);
+    }
+
+    /** reduces and permutates a symetric distance matrix, deleting two specified row and column indices and
+     * appending one new row/column at the end
+     *
+     * @param originalMatrix the input matrix
+     * @param indexToRemove1 first row/column index to remove
+     * @param indexToRemove2 second row/column index to remove
+     * @param appendage      data with the same length as the reduced matrix to append as the last row and column
+     * @return the permutated matrix
+     */
+    public static double[][] reduceMatrix(double[][] originalMatrix, int indexToRemove1, int indexToRemove2, double[] appendage) {
+        int dims = originalMatrix.length;
+
+        // Create new matrix with reduced dimensions
+        double[][] result = new double[dims - 1][dims - 1];
+        int lastResultIndex = result.length-1;
+
+        //copy the elements from the old matrix, skipping rows and columns which should be removed
+        for (int i = 0, row = 0; i < dims; i++) {
+            if (i == indexToRemove1 || i == indexToRemove2) continue;
+            for (int j = 0, col = 0; j < dims; j++) {
+                if (j == indexToRemove1 || j == indexToRemove2) continue;
+                result[row][col] = originalMatrix[i][j];
+                col++;
+            }
+            result[row][lastResultIndex] = appendage[row];
+            row++;
+        }
+        System.arraycopy(appendage, 0, result[lastResultIndex], 0, appendage.length);
+
+        return result;
     }
 }
