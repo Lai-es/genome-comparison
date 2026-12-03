@@ -1,5 +1,6 @@
 package Phylogeny;
 
+import Kmers.Kmers;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -39,10 +40,21 @@ public class DistanceMatrix {
         int numberTaxa = taxa.size();
         double[][] matrix = new double[numberTaxa][numberTaxa];
 
+        // fill the distance matrix
+        for (int row = 0; row < numberTaxa; row++) {
+            for (int col = 0; col < numberTaxa; col++) {
+                if (row == col || matrix[row][col] > 0) continue; //distances between same taxa are 0 or already filled lower triangle
+
+                double distance = taxa.get(row).length()-taxa.get(col).length(); //TODO remove Placeholder with real mashDistance calculation
+                matrix[row][col] = distance;
+                matrix[col][row] = distance;
+            }
+        }
+
         return matrix;
     }
 
-    public static String roundTo5SignificantDigits(double number) {
+    private static String roundTo5SignificantDigits(double number) {
         DecimalFormat df = new DecimalFormat("#.####");
         return df.format(number);
     }
