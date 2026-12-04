@@ -36,15 +36,11 @@ public class UPGMA extends Tree {
         public int getSize() { return size; }
     }
 
-    public UPGMA() {
-        super();
-    }
-
     @Override
     public Node buildTree(double[][] matrix, ArrayList<String> taxa) {
         // Active clusters, same order as the rows/columns of the working matrix
         List<UPGMANode> clusters = new ArrayList<>();
-        for (String taxon : taxa) {
+        for (String taxon : taxa) { // TODO correct parsing
             clusters.add(new UPGMANode(taxon));
         }
 

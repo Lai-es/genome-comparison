@@ -8,15 +8,6 @@ import java.util.Locale;// so the newick tree has no german commas as decimal se
  *  @author Elias Riedling
  */
 public abstract class Tree {
-    protected Node root;
-
-    public Node getRoot() {
-        return this.root;
-    }
-
-    public Tree() {
-        this.root = null;
-    }
 
     /** builds the tree using UPGMA or NJ
      *
@@ -27,13 +18,15 @@ public abstract class Tree {
     /** write newick format recursively, call the recursive function*/
     public static String writeNewick(Node root) {
         StringBuilder sb = new StringBuilder();
-        writeNode(root, null, null, sb);
+        if (root != null) {
+            writeNode(root, null, null, sb);
+        }
         sb.append(';');
         return sb.toString();
     }
 
     /**
-     * Appends the Newick representation of the subtree rooted at node to the stringbuilder.
+     * Appends the Newick representation of the subtree rooted at node to the Stringbuilder.
      *
      * @param node         the node to write
      * @param cameFrom     the node we arrived from (null for the root); the edge back to it is skipped,
@@ -67,7 +60,7 @@ public abstract class Tree {
         }
 
         // Step 3: write the label, which comes after the children in Newick.
-        // Internal nodes have a null label and write nothing here.
+        // Internal nodes have a null label and are not written
         if (node.getLabel() != null) {
             sb.append(node.getLabel());
         }
@@ -76,7 +69,7 @@ public abstract class Tree {
         // Locale.US forces a decimal point instead of a decimal comma.
         // The root has no parent, so branchLength is null and nothing is written.
         if (branchLength != null) {
-            sb.append(':').append(String.format(Locale.US, "%.6f", branchLength));
+            sb.append(':').append(String.format(Locale.US, "%.4f", branchLength));
         }
     }
 }

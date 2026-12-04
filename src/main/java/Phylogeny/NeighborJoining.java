@@ -10,6 +10,8 @@ import static Phylogeny.DistanceMatrix.reduceMatrix;
  */
 public class NeighborJoining extends Tree {
 
+    private final boolean rootTree;
+
     public static class NJNode extends Node {
 
         /** Leaf constructor. */
@@ -25,15 +27,16 @@ public class NeighborJoining extends Tree {
         }
     }
 
-    public NeighborJoining() {
-        super();
+    public NeighborJoining(boolean rootTree) {
+        this.rootTree = rootTree;
     }
 
     @Override
     public Node buildTree(double[][] matrix, ArrayList<String> taxa) {
+        if (taxa.size() == 1) return new Node(taxa.getFirst()); // TODO real name
         // Active clusters, same order as the rows/columns of the working matrix
         List<NJNode> clusters = new ArrayList<>();
-        for (String taxon : taxa) {
+        for (String taxon : taxa) { // TODO correct parsing
             clusters.add(new NJNode(taxon));
         }
 
@@ -90,14 +93,10 @@ public class NeighborJoining extends Tree {
             clusters.add(merged);
             clusterSize--;
         }
-        // Join the last two clusters
+        // Join the last two clusters and root the tree if wanted
         Node.connect(clusters.getFirst(), clusters.getLast(), distanceMatrix[0][1]);
-
-        return clusters.getFirst();
-    }
-
-    private Node rootNJTree(NJNode root) {
-
-        return root;
+        if (this.rootTree) {
+            return MidpointRooting.midpointRoot(clusters.getFirst());
+        } else return clusters.getLast();
     }
 }
