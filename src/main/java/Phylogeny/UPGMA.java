@@ -12,8 +12,6 @@ import static Phylogeny.DistanceMatrix.searchDistanceMatrix;
  * @author Elias Riedling
  */
 public class UPGMA extends AgglomerativeTree {
-    // can be implemented in O(n²) time?
-    // Gronau I, Moran S (2007) Optimal implementations of UPGMA and other common clustering algorithms
 
     public static class UPGMANode extends Node {
 

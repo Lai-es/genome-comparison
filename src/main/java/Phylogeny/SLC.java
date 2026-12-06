@@ -17,7 +17,7 @@ import static Phylogeny.Node.disconnect;
  */
 public class SLC extends AgglomerativeTree {
 
-    /** a clone of UPGMANode, we dont need the size variable but the rest is the same so we use it anyway */
+    /** a clone of UPGMANode, we don't need the size variable but the rest is the same so we use it anyway :) */
     public static class SLCNode extends UPGMANode {
 
         /** Leaf constructor. */

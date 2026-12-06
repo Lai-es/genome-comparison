@@ -18,6 +18,9 @@ import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * @author Anthropic Claude Sonnet 5.5
+ */
 class NewickWriterTest {
 
     private final Locale originalLocale = Locale.getDefault();

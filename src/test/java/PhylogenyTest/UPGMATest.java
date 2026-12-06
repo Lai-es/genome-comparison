@@ -12,6 +12,9 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * @author Anthropic Claude Sonnet 5.5
+ */
 class UPGMATest {
 
     private static final double EPS = 1e-9;

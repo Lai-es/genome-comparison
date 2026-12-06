@@ -17,6 +17,9 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * @author Anthropic Claude Sonnet 5.5
+ */
 class NJTest {
 
     private static final double EPS = 1e-9;

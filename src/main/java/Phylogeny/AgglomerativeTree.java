@@ -10,6 +10,8 @@ import java.util.function.Function;
  *  @author Elias Riedling
  */
 public abstract class AgglomerativeTree {
+    // can be implemented in O(n²) time?
+    // Gronau I, Moran S (2007) Optimal implementations of UPGMA and other common clustering algorithms
 
     /** builds the tree using UPGMA, NJ or SLC
      * @param matrix distance matrix of the taxa

@@ -9,6 +9,9 @@ import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * @author Anthropic Claude Sonnet 5.5
+ */
 class MidpointRootingTest {
 
     private static final double DELTA = 1e-9;

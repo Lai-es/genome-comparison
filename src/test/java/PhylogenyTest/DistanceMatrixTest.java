@@ -13,6 +13,9 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * @author Anthropic Claude Sonnet 5.5
+ */
 class DistanceMatrixTest {
 
     private static final double DELTA = 1e-4;
