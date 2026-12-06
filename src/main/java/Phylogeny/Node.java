@@ -39,7 +39,7 @@ public class Node {
         b.edges.add(new Edge(a, length));
     }
 
-    /** Removes the edge between a and b (needed for splitting an edge when midpoint-rooting). */
+    /** Removes the edge between a and b for splitting an edge when midpoint-rooting or when cutting the SLC-tree at a threshold */
     public static void disconnect(Node a, Node b) {
         a.edges.removeIf(e -> e.target == b);
         b.edges.removeIf(e -> e.target == a);

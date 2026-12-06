@@ -1,6 +1,6 @@
 package Phylogeny;
 
-import Phylogeny.NeighborJoining.NJNode;
+import Phylogeny.NJ.NJNode;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashMap;

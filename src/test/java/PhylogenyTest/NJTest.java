@@ -1,8 +1,8 @@
 package PhylogenyTest;
 
-import Phylogeny.NeighborJoining;
+import Phylogeny.NJ;
 import Phylogeny.Node;
-import Phylogeny.Tree;
+import Phylogeny.AgglomerativeTree;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -17,7 +17,7 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class NeighborJoiningTest {
+class NJTest {
 
     private static final double EPS = 1e-9;
 
@@ -45,7 +45,7 @@ class NeighborJoiningTest {
     }
 
     private static Node build(boolean rooted, double[][] m, ArrayList<String> names) {
-        return new NeighborJoining(rooted).buildTree(m, names);
+        return new NJ(rooted).buildTree(m, names);
     }
 
     /** Finds every labeled node (= leaf) reachable from the start node. */
@@ -327,7 +327,7 @@ class NeighborJoiningTest {
 
     @Test
     void rootedNewickHasThreeInternalNodesAndEveryLabelOnce() {
-        String newick = Tree.writeNewick(build(true, FOUR, taxa("a", "b", "c", "d")));
+        String newick = AgglomerativeTree.writeNewick(build(true, FOUR, taxa("a", "b", "c", "d")));
 
         assertTrue(newick.endsWith(";"), newick);
         assertEquals(3, newick.chars().filter(c -> c == '(').count(), newick); // root, u, v
@@ -480,7 +480,7 @@ class NeighborJoiningTest {
 
     @Test
     void negativeBranchLengthIsWrittenToNewick() {
-        String newick = Tree.writeNewick(build(false, TRIANGLE_VIOLATION, taxa("a", "b", "c")));
+        String newick = AgglomerativeTree.writeNewick(build(false, TRIANGLE_VIOLATION, taxa("a", "b", "c")));
 
         assertTrue(newick.contains("a:-1.5000"), newick);
         assertTrue(newick.contains("b:2.5000"), newick);

@@ -8,9 +8,9 @@ import static Phylogeny.DistanceMatrix.reduceMatrix;
 /** Implementation of the Neighbor-Joining algorithm with midpoint-rooting
  * @author Elias Riedling
  */
-public class NeighborJoining extends Tree {
+public class NJ extends AgglomerativeTree {
 
-    private final boolean rootTree;
+    private final boolean shouldRootTree;
 
     public static class NJNode extends Node {
 
@@ -27,36 +27,33 @@ public class NeighborJoining extends Tree {
         }
     }
 
-    public NeighborJoining(boolean rootTree) {
-        this.rootTree = rootTree;
+    public NJ(boolean shouldRootTree) {
+        this.shouldRootTree = shouldRootTree;
     }
 
     @Override
     public Node buildTree(double[][] matrix, ArrayList<String> taxa) {
         if (taxa.size() == 1) return new Node(taxa.getFirst()); // TODO real name
+
         // Active clusters, same order as the rows/columns of the working matrix
-        List<NJNode> clusters = new ArrayList<>();
-        for (String taxon : taxa) { // TODO correct parsing
-            clusters.add(new NJNode(taxon));
-        }
+        List<NJNode> clusters = initializeClusters(taxa, NJNode::new);
 
         double[][] distanceMatrix = matrix;
 
-        int clusterSize = clusters.size();
-        while (clusterSize > 2) {
+        while (clusters.size() > 2) {
             // 1. Calculate the r-values for every taxon: r(i) = sum_a D(a,i)/(clusterSize-2)
-            ArrayList<Double> rValues = new ArrayList<>(clusterSize);
-            for (int i = 0; i < clusterSize; i++) {
+            ArrayList<Double> rValues = new ArrayList<>(clusters.size());
+            for (int i = 0; i < clusters.size(); i++) {
                 double rowSum = 0;
-                for (int j = 0; j < clusterSize; j++) {
+                for (int j = 0; j < clusters.size(); j++) {
                     rowSum += distanceMatrix[i][j];
                 }
-                rValues.add(rowSum/(clusterSize-2));
+                rValues.add(rowSum/(clusters.size()-2));
             }
 
             // 2. Find the pair (i, j) minimizing N(i, j) = D(i, j)-(r(i)+r(j))
             int minI = -1, minJ = -1;
-            double minDist = Double.MAX_VALUE;
+            double minDist = Double.POSITIVE_INFINITY;
             for (int i = 0; i < distanceMatrix.length; i++) {
                 for (int j = i+1; j < distanceMatrix[i].length; j++) {//scan only the upper triangle
                     double dist = distanceMatrix[i][j] - (rValues.get(i)+rValues.get(j));
@@ -88,14 +85,11 @@ public class NeighborJoining extends Tree {
             // 5. Update the working matrix and the cluster list
             //    (remove i and j, append merged and its new row/column at the end)
             distanceMatrix = reduceMatrix(distanceMatrix, minI, minJ, mergedDistances);
-            clusters.remove(minJ);
-            clusters.remove(minI);
-            clusters.add(merged);
-            clusterSize--;
+            updateClusters(clusters, minJ, minI, merged);
         }
         // Join the last two clusters and root the tree if wanted
         Node.connect(clusters.getFirst(), clusters.getLast(), distanceMatrix[0][1]);
-        if (this.rootTree) {
+        if (this.shouldRootTree) {
             return MidpointRooting.midpointRoot(clusters.getFirst());
         } else return clusters.getLast();
     }

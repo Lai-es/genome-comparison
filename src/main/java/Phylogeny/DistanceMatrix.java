@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.text.DecimalFormat;
 
 /** Provides functionality to calculate a distance matrix between taxa, save the result in PHYLIP format,
- * and to modify the distance matrix in the final step of each UPGMA/NJ iteration
+ * and to search and modify the distance matrix in each UPGMA/NJ/SLC iteration
  * @author Elias Riedling
  */
 public class DistanceMatrix {
@@ -94,5 +94,23 @@ public class DistanceMatrix {
         System.arraycopy(appendage, 0, result[lastResultIndex], 0, appendage.length);
 
         return result;
+    }
+
+    public record MinMatrixResult(int minI, int minJ, double minDist) {}
+
+    /** Searches the upper triangle of a symmetric matrix to get the indices and value of the smallest value */
+    public static MinMatrixResult searchDistanceMatrix(double[][] workingMatrix) {
+        int minI = -1, minJ = -1;
+        double minDist = Double.POSITIVE_INFINITY;
+        for (int i = 0; i < workingMatrix.length; i++) {
+            for (int j = i+1; j < workingMatrix[i].length; j++) {//scan only the upper triangle
+                if (workingMatrix[i][j] < minDist) {
+                    minDist = workingMatrix[i][j];
+                    minI = i;
+                    minJ = j;
+                }
+            }
+        }
+        return new MinMatrixResult(minI, minJ, minDist);
     }
 }

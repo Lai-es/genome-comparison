@@ -3,14 +3,18 @@ package Phylogeny;
 import java.util.ArrayList;
 import java.util.List;
 
+import Phylogeny.DistanceMatrix.MinMatrixResult;
+
 import static Phylogeny.DistanceMatrix.reduceMatrix;
+import static Phylogeny.DistanceMatrix.searchDistanceMatrix;
 
 /** Implementation of the Unweighted Pair Group method with Arithmetic mean
  * @author Elias Riedling
  */
-public class UPGMA extends Tree {
+public class UPGMA extends AgglomerativeTree {
     // can be implemented in O(n²) time?
     // Gronau I, Moran S (2007) Optimal implementations of UPGMA and other common clustering algorithms
+
     public static class UPGMANode extends Node {
 
         private final double height;
@@ -39,26 +43,16 @@ public class UPGMA extends Tree {
     @Override
     public Node buildTree(double[][] matrix, ArrayList<String> taxa) {
         // Active clusters, same order as the rows/columns of the working matrix
-        List<UPGMANode> clusters = new ArrayList<>();
-        for (String taxon : taxa) { // TODO correct parsing
-            clusters.add(new UPGMANode(taxon));
-        }
+        List<UPGMANode> clusters = initializeClusters(taxa, UPGMANode::new);
 
         double[][] workingMatrix = matrix;
 
         while (clusters.size() > 1) {
             // 1. Find the pair (i, j), i < j, with the minimum distance
-            int minI = -1, minJ = -1;
-            double minDist = Double.MAX_VALUE;
-            for (int i = 0; i < workingMatrix.length; i++) {
-                for (int j = i+1; j < workingMatrix[i].length; j++) {//scan only the upper triangle
-                    if (workingMatrix[i][j] < minDist) {
-                        minDist = workingMatrix[i][j];
-                        minI = i;
-                        minJ = j;
-                    }
-                }
-            }
+            MinMatrixResult smallestEntry = searchDistanceMatrix(workingMatrix);
+            int minI = smallestEntry.minI();
+            int minJ = smallestEntry.minJ();
+            double minDist = smallestEntry.minDist();
 
             // 2. Create the parent node
             UPGMANode a = clusters.get(minI);
@@ -77,9 +71,7 @@ public class UPGMA extends Tree {
             // 4. Update the working matrix and the cluster list
             //    (remove i and j, append merged and its new row/column at the end)
             workingMatrix = reduceMatrix(workingMatrix, minI, minJ, mergedDistances);
-            clusters.remove(minJ);
-            clusters.remove(minI);
-            clusters.add(merged);
+            updateClusters(clusters, minJ, minI, merged);
         }
 
         return clusters.getFirst();

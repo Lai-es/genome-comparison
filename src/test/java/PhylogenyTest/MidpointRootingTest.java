@@ -1,7 +1,7 @@
 package PhylogenyTest;
 
 import Phylogeny.MidpointRooting;
-import Phylogeny.NeighborJoining.NJNode;
+import Phylogeny.NJ.NJNode;
 import Phylogeny.Node;
 import org.junit.jupiter.api.Test;
 
