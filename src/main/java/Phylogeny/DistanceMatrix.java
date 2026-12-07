@@ -13,7 +13,7 @@ import java.text.DecimalFormat;
  */
 public class DistanceMatrix {
 
-    /** Writes a distance matrix in PHYLIP-format
+    /** Writes a distance matrix in PHYLIP-format to disk at the specified location
      * @param location      the file location where the PHYLIP matrix should be saved
      * @param matrix        the calculated distance matrix
      * @param taxa          parsed taxa to get the names

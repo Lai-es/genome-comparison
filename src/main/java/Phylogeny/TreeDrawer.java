@@ -28,7 +28,7 @@ public class TreeDrawer {
         collectStats(root, null, 0, stats);
         int leaves = stats[0], maxDepth = stats[1], maxLabel = stats[2];
 
-        if (leaves > HEIGHT) {//too many taxa to draw, dont do it
+        if (leaves > HEIGHT || leaves <= 1) {//too many or not enough taxa to draw, dont do it
             return "";
         }
 
