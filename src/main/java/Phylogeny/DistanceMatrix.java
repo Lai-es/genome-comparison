@@ -58,9 +58,10 @@ public class DistanceMatrix {
         return matrix;
     }
 
+    private static final DecimalFormat df = new DecimalFormat("#.####");
+
     /** rounds a double to 5 significant digits overall */
     private static String roundTo5SignificantDigits(double number) {
-        DecimalFormat df = new DecimalFormat("#.####");
         return df.format(number);
     }
 

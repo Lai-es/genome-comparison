@@ -1,6 +1,10 @@
 package Phylogeny;
 
+import Phylogeny.SLC.SLCNode;
+import com.sun.source.tree.Tree;
+
 import java.util.ArrayList;
+import java.util.List;
 
 /** Builds an all-vs-all distance matrix with the mash distances in PHYLIP-format
  * and builds a phylogenetic tree with UPGMA or NJ
@@ -14,8 +18,8 @@ public class PhylogenyLauncher {
      * @param saveLocation  the location where the PHYLIP matrix should be saved
      * @param taxa          the list of taxa, including names and sequences for the distance computation
      * @param lowerTriangle whether to only write the lower triangle of the PHYLIP matrix
-     * @param method        which phylogenetic method to use: UPGMA, NJ, SLC
-     * @param rootNJ        only relevant if tree is built with NJ: whether to root the tree
+     * @param method        which phylogenetic method to use: "UPGMA", "NJ", "SLC"
+     * @param rootNJ        when the tree is built with NJ: whether to root the tree
      *
      * @return the phylogenetic tree on the taxa in Newick-format
      */
@@ -30,7 +34,7 @@ public class PhylogenyLauncher {
         DistanceMatrix.writePHYLIP(saveLocation, distanceMatrix, taxa, lowerTriangle);
 
         AgglomerativeTree phylogeneticTree;
-        Node root;
+        Node root = null;
         StringBuilder newick = new StringBuilder();
 
         switch (method) {
@@ -50,14 +54,20 @@ public class PhylogenyLauncher {
                 System.out.println("Clustering the taxa with SLC with 0.05 distance threshold...");
                 SLC phylogeneticClusters = new SLC(0.05);
                 root = phylogeneticClusters.buildTree(distanceMatrix, taxa);
-                ArrayList<SLC.SLCNode> clusters = phylogeneticClusters.getClusters((SLC.SLCNode) root);
+                List<SLCNode> clusters = phylogeneticClusters.getClusters((SLCNode) root);
                 for (Node cluster : clusters) {
                     newick.append(AgglomerativeTree.writeNewick(cluster)).append("\n");
                 }
                 newick.setLength(newick.length()-1); // remove last newline
                 break;
         }
-
+        if (!method.equals("SLC")) {
+            System.out.println(TreeDrawer.draw(root));
+        }
         return newick.toString();
+    }
+
+    public static String computePhylogeny(String saveLocation, ArrayList<String> taxa, boolean lowerTriangle, String method) {
+        return computePhylogeny(saveLocation, taxa, lowerTriangle, method, false);
     }
 }

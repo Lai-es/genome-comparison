@@ -48,7 +48,7 @@ public class NJ extends AgglomerativeTree {
                 for (int j = 0; j < clusters.size(); j++) {
                     rowSum += distanceMatrix[i][j];
                 }
-                rValues.add(rowSum/(clusters.size()-2));
+                rValues.add(i, rowSum/(clusters.size()-2));
             }
 
             // 2. Find the pair (i, j) minimizing N(i, j) = D(i, j)-(r(i)+r(j))

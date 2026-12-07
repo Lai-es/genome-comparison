@@ -76,8 +76,8 @@ public class SLC extends AgglomerativeTree {
 
     /** Cuts the finished tree at {@code distanceThreshold}, detaches each cluster
      *  from the rest of the tree and returns one root node per cluster. */
-    public ArrayList<SLCNode> getClusters(SLCNode root) {
-        ArrayList<SLCNode> clusters = new ArrayList<>();
+    public List<SLCNode> getClusters(SLCNode root) {
+        List<SLCNode> clusters = new ArrayList<>();
         Map<SLCNode, SLCNode> parentOf = new LinkedHashMap<>();
 
         collectClusters(root, null, clusters, parentOf);
@@ -90,7 +90,7 @@ public class SLC extends AgglomerativeTree {
         if (node.isLeaf() || node.getHeight() <= distanceThreshold / 2.0) {
             result.add(node);
             if (parent != null) {
-                parentOf.put(node, parent); // remember where to cut
+                parentOf.put(node, parent); // remember where to cut later
             }
             return;
         }

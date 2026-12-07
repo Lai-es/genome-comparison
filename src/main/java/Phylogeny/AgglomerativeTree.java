@@ -1,6 +1,7 @@
 package Phylogeny;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;// so the newick tree has no german commas as decimal seperators
 import java.util.function.Function;
@@ -27,7 +28,7 @@ public abstract class AgglomerativeTree {
      * @return     List of initialized clusters
      */
     public static <N extends Node> List<N> initializeClusters(ArrayList<String> taxa, Function<String, N> factory) {
-        List<N> clusters = new ArrayList<>();
+        List<N> clusters = new LinkedList<>();
         for (String taxon : taxa) { // TODO correct parsing
             clusters.add(factory.apply(taxon));
         }

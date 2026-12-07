@@ -1,7 +1,7 @@
 package Phylogeny;
 
-import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedList;
 import java.util.List;
 
 public class Node {
@@ -21,7 +21,7 @@ public class Node {
     }
 
     private final String label; // null or empty for internal nodes
-    private final List<Edge> edges = new ArrayList<>();
+    private final List<Edge> edges = new LinkedList<>();
 
     public Node(String label) {
         this.label = label;
