@@ -11,7 +11,7 @@ import static Phylogeny.DistanceMatrix.searchDistanceMatrix;
 /** Implementation of the Unweighted Pair Group method with Arithmetic mean
  * @author Elias Riedling
  */
-public class UPGMA extends AgglomerativeTree {
+public class UPGMA extends AgglomerativeTreeBuilder {
 
     public static class UPGMANode extends Node {
 

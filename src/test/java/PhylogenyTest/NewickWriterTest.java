@@ -2,7 +2,7 @@ package PhylogenyTest;
 
 import Phylogeny.NJ;
 import Phylogeny.Node;
-import Phylogeny.AgglomerativeTree;
+import Phylogeny.AgglomerativeTreeBuilder;
 import Phylogeny.UPGMA;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -32,7 +32,7 @@ class NewickWriterTest {
 
     @Test
     void singleLeaf() {
-        assertEquals("a;", AgglomerativeTree.writeNewick(new Node("a")));
+        assertEquals("a;", AgglomerativeTreeBuilder.writeNewick(new Node("a")));
     }
 
     @Test
@@ -41,7 +41,7 @@ class NewickWriterTest {
         Node.connect(root, new Node("a"), 1.5);
         Node.connect(root, new Node("b"), 2.5);
 
-        assertEquals("(a:1.5000,b:2.5000);", AgglomerativeTree.writeNewick(root));
+        assertEquals("(a:1.5000,b:2.5000);", AgglomerativeTreeBuilder.writeNewick(root));
     }
 
     @Test
@@ -53,7 +53,7 @@ class NewickWriterTest {
         Node.connect(root, ab, 1.0);
         Node.connect(root, new Node("c"), 2.0);
 
-        assertEquals("((a:1.0000,b:1.0000):1.0000,c:2.0000);", AgglomerativeTree.writeNewick(root));
+        assertEquals("((a:1.0000,b:1.0000):1.0000,c:2.0000);", AgglomerativeTreeBuilder.writeNewick(root));
     }
 
     @Test
@@ -62,7 +62,7 @@ class NewickWriterTest {
         Node.connect(root, new Node("a"), 1.0);
         Node.connect(root, new Node("b"), 1.0);
 
-        String newick = AgglomerativeTree.writeNewick(root);
+        String newick = AgglomerativeTreeBuilder.writeNewick(root);
 
         assertTrue(newick.endsWith(");"), newick);
         assertEquals(1, newick.chars().filter(c -> c == ';').count());
@@ -76,7 +76,7 @@ class NewickWriterTest {
         Node.connect(center, new Node("b"), 2.0);
         Node.connect(center, new Node("c"), 3.0);
 
-        assertEquals("(a:1.0000,b:2.0000,c:3.0000);", AgglomerativeTree.writeNewick(center));
+        assertEquals("(a:1.0000,b:2.0000,c:3.0000);", AgglomerativeTreeBuilder.writeNewick(center));
     }
 
     @Test
@@ -88,7 +88,7 @@ class NewickWriterTest {
         Node.connect(root, inner, 0.5);
         Node.connect(root, new Node("c"), 1.5);
 
-        String newick = AgglomerativeTree.writeNewick(root);
+        String newick = AgglomerativeTreeBuilder.writeNewick(root);
 
         // each label exactly once, so the undirected edges were not followed backwards
         for (String label : new String[]{"a", "b", "c"}) {
@@ -103,7 +103,7 @@ class NewickWriterTest {
         Node.connect(root, new Node("a"), 1.5);
         Node.connect(root, new Node("b"), 2.5);
 
-        assertEquals("(a:1.5000,b:2.5000);", AgglomerativeTree.writeNewick(root));
+        assertEquals("(a:1.5000,b:2.5000);", AgglomerativeTreeBuilder.writeNewick(root));
     }
 
     @Test
@@ -112,7 +112,7 @@ class NewickWriterTest {
         Node.connect(root, new Node("a"), 0.0);
         Node.connect(root, new Node("b"), 1.0);
 
-        assertEquals("(a:0.0000,b:1.0000);", AgglomerativeTree.writeNewick(root));
+        assertEquals("(a:0.0000,b:1.0000);", AgglomerativeTreeBuilder.writeNewick(root));
     }
 
     @Test
@@ -121,7 +121,7 @@ class NewickWriterTest {
         UPGMA.UPGMANode b = new UPGMA.UPGMANode("b");
         UPGMA.UPGMANode root = new UPGMA.UPGMANode(a, b, 2.0); // height 1, branch lengths 1 and 1
 
-        assertEquals("(a:1.0000,b:1.0000);", AgglomerativeTree.writeNewick(root));
+        assertEquals("(a:1.0000,b:1.0000);", AgglomerativeTreeBuilder.writeNewick(root));
     }
 
     // ---------- Neighbor joining (rooted) ----------
@@ -144,7 +144,7 @@ class NewickWriterTest {
     private String buildRootedNewick() {
         NJ nj = new NJ(true); // true -> rooted tree
         Node root = nj.buildTree(matrix, taxa);
-        return AgglomerativeTree.writeNewick(root);
+        return AgglomerativeTreeBuilder.writeNewick(root);
     }
 
     /** Properties that must hold for ANY correct rooting of this tree. */

@@ -18,10 +18,10 @@ public class PhylogenyLauncher {
     public enum Method { UPGMA, NJ, SLC }
 
     /** Stores the newick-format and the ascii of the computed tree
-     * @param newick newick-format of the tree(s).
+     * @param newicks newick-format of the tree(s).
      * @param asciiTrees ascii drawing of the tree(s)
      */
-    public record ComputedTree(String newick, String asciiTrees) {}
+    public record Tree(String newicks, String asciiTrees) {}
 
     private static final double SLC_THRESHOLD = 0.05;
 
@@ -35,10 +35,10 @@ public class PhylogenyLauncher {
      *
      * @return the phylogenetic tree on the taxa in Newick-format and as ASCII
      */
-    public static ComputedTree computePhylogeny(String saveLocation, ArrayList<String> taxa,
-                                                boolean lowerTriangle, Method method, boolean rootNJ) {
+    public static Tree computePhylogeny(String saveLocation, ArrayList<String> taxa,
+                                        boolean lowerTriangle, Method method, boolean rootNJ) {
         // check first, so the matrix computation never sees empty or trivial input
-        Optional<ComputedTree> trivial = handleTrivialCases(taxa);
+        Optional<Tree> trivial = handleTrivialCases(taxa);
         if (trivial.isPresent()) return trivial.get();
 
         double[][] distanceMatrix = DistanceMatrix.calculateDistanceMatrix(taxa);
@@ -56,11 +56,11 @@ public class PhylogenyLauncher {
      *
      * @return the phylogenetic tree on the taxa in Newick-format and as ASCII
      */
-    public static ComputedTree computePhylogenyFromMatrix(String saveLocation, ArrayList<String> taxa,
-                                                          double[][] distanceMatrix, boolean lowerTriangle,
-                                                          Method method, boolean rootNJ) {
+    public static Tree computePhylogenyFromMatrix(String saveLocation, ArrayList<String> taxa,
+                                                  double[][] distanceMatrix, boolean lowerTriangle,
+                                                  Method method, boolean rootNJ) {
         // check first, so the matrix computation never sees empty or trivial input
-        Optional<ComputedTree> trivial = handleTrivialCases(taxa);
+        Optional<Tree> trivial = handleTrivialCases(taxa);
         if (trivial.isPresent()) return trivial.get();
         if (taxa.size() != distanceMatrix.length) throw new IllegalArgumentException("Internal error: Phylogeny: taxa list and distance matrix have to be equal size");
 
@@ -83,24 +83,24 @@ public class PhylogenyLauncher {
     }
 
     /** Single place for the empty / single-taxon guards. */
-    private static Optional<ComputedTree> handleTrivialCases(ArrayList<String> taxa) {
+    private static Optional<Tree> handleTrivialCases(ArrayList<String> taxa) {
         if (taxa.isEmpty()) throw new IllegalArgumentException("Internal error: Phylogeny: There has to be at least one taxon present");
         if (taxa.size() == 1) {
-            return Optional.of(new ComputedTree(taxa.getFirst() + ";", taxa.getFirst()));
+            return Optional.of(new Tree(taxa.getFirst() + ";", taxa.getFirst()));
         }
         return Optional.empty();
     }
 
     /** NJ and UPGMA: build one tree, write its Newick, draw it. */
-    private static ComputedTree buildSingleTree(AgglomerativeTree tree, double[][] distanceMatrix, ArrayList<String> taxa) {
+    private static Tree buildSingleTree(AgglomerativeTreeBuilder tree, double[][] distanceMatrix, ArrayList<String> taxa) {
         Node root = tree.buildTree(distanceMatrix, taxa);
-        String newick = AgglomerativeTree.writeNewick(root);
+        String newick = AgglomerativeTreeBuilder.writeNewick(root);
         String ascii = TreeDrawer.draw(root);
-        return new ComputedTree(newick, ascii);
+        return new Tree(newick, ascii);
     }
 
     /** SLC: one Newick line and one drawing per cluster. */
-    private static ComputedTree buildClusters(double[][] distanceMatrix, ArrayList<String> taxa) {
+    private static Tree buildClusters(double[][] distanceMatrix, ArrayList<String> taxa) {
         SLC slc = new SLC(SLC_THRESHOLD);
         Node root = slc.buildTree(distanceMatrix, taxa);
         List<SLCNode> clusters = slc.getClusters((SLCNode) root);
@@ -108,9 +108,9 @@ public class PhylogenyLauncher {
         StringJoiner newick = new StringJoiner("\n");
         StringBuilder asciiTrees = new StringBuilder();
         for (SLCNode cluster : clusters) {
-            newick.add(AgglomerativeTree.writeNewick(cluster));
+            newick.add(AgglomerativeTreeBuilder.writeNewick(cluster));
             asciiTrees.append(TreeDrawer.draw(cluster));
         }
-        return new ComputedTree(newick.toString(), asciiTrees.toString());
+        return new Tree(newick.toString(), asciiTrees.toString());
     }
 }

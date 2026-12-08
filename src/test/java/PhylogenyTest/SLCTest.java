@@ -1,6 +1,6 @@
 package PhylogenyTest;
 
-import Phylogeny.AgglomerativeTree;
+import Phylogeny.AgglomerativeTreeBuilder;
 import Phylogeny.SLC;
 import org.junit.jupiter.api.Test;
 
@@ -231,7 +231,7 @@ class SLCTest {
         SLCNode root = (SLCNode) slc.buildTree(matrix, labels);
         List<String> result = new ArrayList<>();
         for (SLCNode c : slc.getClusters(root)) {
-            result.add(AgglomerativeTree.writeNewick(c));
+            result.add(AgglomerativeTreeBuilder.writeNewick(c));
         }
         return result;
     }

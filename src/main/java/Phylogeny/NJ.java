@@ -8,7 +8,7 @@ import static Phylogeny.DistanceMatrix.reduceMatrix;
 /** Implementation of the Neighbor-Joining algorithm with midpoint-rooting
  * @author Elias Riedling
  */
-public class NJ extends AgglomerativeTree {
+public class NJ extends AgglomerativeTreeBuilder {
 
     private final boolean shouldRootTree;
 

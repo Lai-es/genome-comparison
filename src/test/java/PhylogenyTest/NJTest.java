@@ -2,7 +2,7 @@ package PhylogenyTest;
 
 import Phylogeny.NJ;
 import Phylogeny.Node;
-import Phylogeny.AgglomerativeTree;
+import Phylogeny.AgglomerativeTreeBuilder;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -330,7 +330,7 @@ class NJTest {
 
     @Test
     void rootedNewickHasThreeInternalNodesAndEveryLabelOnce() {
-        String newick = AgglomerativeTree.writeNewick(build(true, FOUR, taxa("a", "b", "c", "d")));
+        String newick = AgglomerativeTreeBuilder.writeNewick(build(true, FOUR, taxa("a", "b", "c", "d")));
 
         assertTrue(newick.endsWith(";"), newick);
         assertEquals(3, newick.chars().filter(c -> c == '(').count(), newick); // root, u, v
@@ -483,7 +483,7 @@ class NJTest {
 
     @Test
     void negativeBranchLengthIsWrittenToNewick() {
-        String newick = AgglomerativeTree.writeNewick(build(false, TRIANGLE_VIOLATION, taxa("a", "b", "c")));
+        String newick = AgglomerativeTreeBuilder.writeNewick(build(false, TRIANGLE_VIOLATION, taxa("a", "b", "c")));
 
         assertTrue(newick.contains("a:-1.5000"), newick);
         assertTrue(newick.contains("b:2.5000"), newick);

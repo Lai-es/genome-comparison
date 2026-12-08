@@ -15,7 +15,7 @@ import static Phylogeny.Node.disconnect;
 /** Implementation of the Single Linkage Clustering method at a distance threshold
  * @author Elias Riedling
  */
-public class SLC extends AgglomerativeTree {
+public class SLC extends AgglomerativeTreeBuilder {
 
     /** a clone of UPGMANode, we don't need the size variable but the rest is the same so we use it anyway :) */
     public static class SLCNode extends UPGMANode {

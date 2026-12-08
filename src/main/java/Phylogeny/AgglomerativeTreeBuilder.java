@@ -10,7 +10,7 @@ import java.util.function.Function;
  *  Writes the tree in Newick-format using in-order traversal
  *  @author Elias Riedling
  */
-public abstract class AgglomerativeTree {
+public abstract class AgglomerativeTreeBuilder {
     // can be implemented in O(n²) time?
     // Gronau I, Moran S (2007) Optimal implementations of UPGMA and other common clustering algorithms
 
